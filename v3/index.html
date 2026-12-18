@@ -27,7 +27,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0}
 .stone{background:var(--stone2)}
 .h2{font-size:clamp(28px,3vw,40px);text-align:center}
 .jp{display:block;text-align:center;font:500 13px/1 var(--cjk);letter-spacing:.32em;color:var(--red);margin-bottom:12px}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 26px;border-radius:999px;background:#fff;color:var(--ink);font:700 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:46px;padding:0 26px;border-radius:999px;background:#fff;color:var(--ink);font:700 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
 .pill:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(29,27,25,.45)}
 .pill.sage{background:var(--sage);color:var(--sageink)}
 .pill.ink{background:var(--ink);color:#fff}
@@ -243,28 +243,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 </section>
 
 <style>
-#visit .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-#visit dl{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;margin:0}
-#visit dt{font:700 12px/1.9 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-#visit dd{margin:0}
-#visit .tel{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px;text-decoration:underline;text-underline-offset:3px}
-#visit .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-#visit h2{font-size:clamp(32px,3.6vw,48px)}
-#visit .lead{color:var(--soft);margin-top:14px;max-width:26em}
-@media(max-width:820px){#visit .in{grid-template-columns:1fr}#visit .acts .pill{flex:1 1 160px}}
-@media(max-width:420px){#visit dl{grid-template-columns:1fr;gap:0}#visit dd{margin-bottom:12px}}
+#visit{background:var(--stone2)}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.vl,.vr{display:block!important}
+.vl .jp{text-align:left}
+.vl h2{font-size:clamp(34px,3.6vw,50px)}
+.vl p{color:var(--soft);margin-top:14px;max-width:26em;font-size:16.5px}
+.vl .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.vr{background:#fff;border-radius:6px;padding:clamp(22px,3vw,36px);box-shadow:0 1px 0 var(--line),0 18px 40px -30px rgba(0,0,0,.3)}
+.vr .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.vr .row:first-child{padding-top:0}.vr .row:last-child{border-bottom:0;padding-bottom:0}
+.vr .t{font:700 11.5px/1.9 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.vr .tel{text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
+@media(max-width:820px){.vg{grid-template-columns:1fr}.vl .acts .pill{flex:1 1 160px}.vr .row{grid-template-columns:86px minmax(0,1fr);gap:12px}}
 </style>
 <section class="band pad" id="visit">
- <div class="in">
-  <div class="rv"><span class="jp" style="text-align:left">到店</span><h2>Visit us at Eco Galleria</h2><p class="lead">Open every day. Selling is by appointment, so message us before you come.</p></div>
-  <div class="rv">
-   <dl>
-    <dt>Address</dt><dd>B0429, Level 3, Block 3F, Eco Galleria, Jalan Eko Botani 3/2, Taman Eko Botani, 79100 Johor Bahru</dd>
-    <dt>Phone</dt><dd><a class="tel" href="tel:+601128600830">011-2860 0830</a></dd>
-    <dt>Hours</dt><dd>Open daily, 11am to 7pm</dd>
-    <dt>We speak</dt><dd>English and Chinese</dd>
-   </dl>
-   <div class="acts"><a class="pill sage" href="https://wa.me/601128600830" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a><a class="pill line" href="https://www.google.com/maps/search/?api=1&amp;query=Hinode%20Luxury%20Eco%20Galleria%20Johor%20Bahru" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a></div>
+ <div class="in vg">
+  <div class="vl rv">
+   <span class="jp">到店</span>
+   <h2>Visit us at Eco Galleria</h2>
+   <p>Open every day. Selling is by appointment, so message us before you come.</p>
+   <div class="acts"><a class="pill sage" href="https://wa.me/601128600830" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a><a class="pill line" href="https://www.google.com/maps/search/?api=1&amp;query=Hinode%20Luxury%20Eco%20Galleria%20Johor%20Bahru" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></div>
+  </div>
+  <div class="vr rv">
+   <div class="row"><span class="t">Address</span><span>B0429, Level 3, Block 3F, Eco Galleria, Jalan Eko Botani 3/2, Taman Eko Botani, 79100 Johor Bahru</span></div>
+   <div class="row"><span class="t">Phone</span><span><a class="tel" href="tel:+601128600830">011-2860 0830</a></span></div>
+   <div class="row"><span class="t">Hours</span><span>Open daily, 11am to 7pm</span></div>
+   <div class="row"><span class="t">Selling</span><span>By appointment</span></div>
+   <div class="row"><span class="t">We speak</span><span>English and Chinese</span></div>
   </div>
  </div>
 </section>
@@ -284,7 +290,7 @@ footer{background:var(--stone);padding-block:44px 28px}
 .soc a{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .soc svg{width:18px;height:18px}
 .fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-top:18px;font-size:13px;color:var(--soft)}
-.float{position:fixed;left:18px;bottom:18px;z-index:30;box-shadow:0 10px 26px -12px rgba(0,0,0,.4)}
+.float{position:fixed;left:18px;bottom:18px;z-index:30;box-shadow:0 10px 26px -12px rgba(0,0,0,.4);transition:opacity .4s,transform .4s}.float.hide{opacity:0;transform:translateY(20px);pointer-events:none}
 .dock{display:none}
 @media(max-width:820px){.float{display:none}body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}.dock{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}.dock a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:999px;background:var(--stone);font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}.dock a.go{background:var(--sage);color:var(--sageink)}.dock svg{width:18px;height:18px;flex:none}.fr{justify-content:center;text-align:center}.fl{justify-items:center}.fn{justify-content:center}}
 </style>
@@ -308,7 +314,7 @@ footer{background:var(--stone);padding-block:44px 28px}
 <script>{
 const d=document,$=i=>d.getElementById(i),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hd=$('hd'),menu=$('menu'),mb=$('mbtn'),mc=$('mclose');
-const onS=()=>hd&&hd.classList.toggle('up',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();
+const fl=d.querySelector('.float'),ft=d.querySelector('footer');const onS=()=>{hd&&hd.classList.toggle('up',scrollY>10);if(fl&&ft)fl.classList.toggle('hide',ft.getBoundingClientRect().top<innerHeight-40)};addEventListener('scroll',onS,{passive:true});onS();
 const close=f=>{if(!menu||menu.hidden)return;menu.hidden=true;d.body.classList.remove('lock');mb&&mb.setAttribute('aria-expanded','false');if(f&&mb)mb.focus()};
 if(menu&&mb){mb.addEventListener('click',()=>{menu.hidden=false;d.body.classList.add('lock');mb.setAttribute('aria-expanded','true');mc&&setTimeout(()=>mc.focus(),30)});mc&&mc.addEventListener('click',()=>close(true));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>close(false)));addEventListener('keydown',e=>{if(e.key==='Escape')close(true)})}
 if(!rm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});d.querySelectorAll('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){const i=[...el.parentElement.children].indexOf(el);el.classList.add('pre');el.style.transitionDelay=Math.min(i,5)*80+'ms';io.observe(el)}})}
