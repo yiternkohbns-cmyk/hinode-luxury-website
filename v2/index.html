@@ -23,7 +23,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}svg{displa
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;letter-spacing:.005em}
 .pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin-inline:auto}
-.band{padding-block:clamp(64px,9vw,128px)}
+.band{padding-block:clamp(52px,6.5vw,92px)}
 .ivory{background:var(--ivory)}
 .kick{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
 .kick:before{content:"";width:28px;height:1px;background:var(--red)}
@@ -129,8 +129,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <main id="top">
 <style>
 .cover{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 126px);display:flex;align-items:flex-end;color:#fff;background:#120f0d}
-.cover>img{position:absolute;inset:-4% 0 0;z-index:-3;width:100%;height:104%;object-fit:cover;object-position:50% 38%;animation:kb 22s 1.4s ease-out both;will-change:transform}
 @keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.cover .slides{position:absolute;inset:0;z-index:-3}
+.cover .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 7.5s linear}
+.cover .slides img.on{opacity:1;transform:scale(1)}
+.cover .dots{position:absolute;right:clamp(36px,5vw,72px);bottom:clamp(30px,5vh,52px);display:flex;gap:6px}
+.cover .dots i{width:22px;height:2px;background:rgba(239,232,220,.35);transition:background .6s}
+.cover .dots i.on{background:#efe8dc}
+@media(max-width:800px){.cover .dots{right:auto;left:max(5vw,18px);bottom:22px}}
 .cover:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(14,11,9,.82) 0%,rgba(14,11,9,.45) 45%,rgba(14,11,9,.05) 75%),linear-gradient(0deg,rgba(14,11,9,.75) 0%,rgba(14,11,9,0) 45%)}
 .cover:after{content:"";position:absolute;inset:clamp(12px,1.8vw,24px);z-index:-1;border:1px solid rgba(239,232,220,.28);pointer-events:none}
 .cover .wrap{width:100%;max-width:1240px;margin-inline:auto;padding-block:clamp(56px,9vh,110px) clamp(84px,12vh,130px);position:relative}
@@ -158,12 +164,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .cover .bar{position:absolute;left:0;right:0;bottom:clamp(12px,1.8vw,24px);display:flex;justify-content:center;flex-wrap:wrap;gap:6px 34px;padding:18px clamp(28px,4vw,48px);font:500 11.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#d9cfc1;animation:fu 1s 3.1s var(--ease) both}
 .cover .bar li{list-style:none;display:flex;align-items:center;gap:10px}
 .cover .bar li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
-.cover .cue{position:absolute;right:clamp(36px,5vw,72px);bottom:clamp(70px,10vh,110px);display:grid;justify-items:center;gap:10px;font:500 10px/1 var(--sans);letter-spacing:.3em;color:#d9cfc1;writing-mode:vertical-rl}
+.cover .cue{position:absolute;right:clamp(36px,5vw,72px);bottom:clamp(80px,12vh,130px);display:grid;justify-items:center;gap:10px;font:500 10px/1 var(--sans);letter-spacing:.3em;color:#d9cfc1;writing-mode:vertical-rl}
 .cover .cue:after{content:"";width:1px;height:56px;background:linear-gradient(#efe8dc,#efe8dc) 0 0/100% 40% no-repeat,rgba(239,232,220,.25);animation:cue 2.6s ease-in-out infinite}
 @keyframes cue{0%{background-position:0 -24px}100%{background-position:0 60px}}
 @media(max-width:800px){
  .cover{min-height:calc(100svh - 112px);align-items:flex-end}
- .cover>img{object-position:58% 30%}
  .cover:before{background:linear-gradient(0deg,rgba(14,11,9,.92) 0%,rgba(14,11,9,.6) 42%,rgba(14,11,9,.05) 75%)}
  .cover .wrap{padding-block:40px 96px}
  .cover h1{font-size:clamp(46px,13vw,60px);margin:16px 0 14px}
@@ -176,7 +181,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 }
 </style>
 <section class="cover pad" aria-label="Welcome">
- <img src="../images/hero.jpg" alt="Black quilted Chanel bags at Hinode" width="960" height="1200" fetchpriority="high">
+ <div class="slides"><img src="../images/bags.jpg" alt="Chanel bags on a sofa" style="object-position:50% 55%" class="on" fetchpriority="high"><img src="../images/stock.jpg" alt="Louis Vuitton bag before a bamboo painting" style="object-position:35% 50%" loading="eager"><img src="../images/jewellery.jpg" alt="Cartier bracelet in its red box" style="object-position:50% 55%" loading="eager"><img src="../images/watches.jpg" alt="Rolex Submariner" style="object-position:50% 62%" loading="eager"><img src="../images/tg-2.jpg" alt="Chanel Coco Handle bags" style="object-position:50% 62%" loading="eager"><img src="../images/shop.jpg" alt="Lady Dior bag" style="object-position:40% 40%" loading="eager"></div>
  <div class="v" aria-hidden="true"><svg class="seal" viewBox="0 0 64 64"><use href="#seal"/></svg><i></i><span>日式二奢店</span></div>
  <div class="wrap">
   <p class="kick">Eco Galleria · Johor Bahru</p>
@@ -189,48 +194,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  </div>
  <ul class="bar"><li>Instant payment</li><li>Lifetime authenticity guarantee</li><li>0% instalments</li><li>Open daily, 11am–7pm</li></ul>
  <a class="cue" href="#arrivals" aria-label="Scroll down">SCROLL</a>
+ <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </section>
 
-<style>
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
-.tile{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,3vw,40px);color:#fff}
-.tile img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
-.tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,12,10,0) 35%,rgba(15,12,10,.72))}
-.tile:hover img{transform:scale(1.05)}
-.tile .k{font:500 13px/1 var(--cjk);letter-spacing:.16em;color:#f3d9dc}
-.tile h2{font-size:clamp(34px,4vw,56px);margin:10px 0 6px}
-.tile p{opacity:.88;font-size:15px}
-.tile .more{margin-top:16px;align-self:flex-start;color:#fff}
-@media(max-width:760px){.duo{grid-template-columns:1fr}.tile{aspect-ratio:4/3}}
-</style>
-<section class="band pad" aria-label="Sell or shop" style="padding-bottom:0">
- <div class="in duo">
-  <a class="tile rv" href="#sell"><img src="../images/sell.jpg" alt="" loading="lazy"><span class="k">回收 · Sell</span><h2>Sell to Hinode</h2><p>Instant payment after inspection. No consignment.</p><span class="more">How selling works →</span></a>
-  <a class="tile rv" href="#arrivals"><img src="../images/shop.jpg" alt="" loading="lazy"><span class="k">销售 · Shop</span><h2>Shop the collection</h2><p>Authenticated pieces, guaranteed for life.</p><span class="more">See ready stock →</span></a>
- </div>
-</section>
 
-<style>
-.brands{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px clamp(28px,5vw,72px);padding-block:clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
-.brands span{font:500 clamp(20px,2.2vw,28px)/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#3b352f}
-.brands i{width:5px;height:5px;border-radius:50%;background:var(--red)}
-.note{text-align:center;color:var(--soft);font-size:13px;margin-top:-6px;padding-bottom:6px}
-</style>
-<div class="mq" aria-hidden="true"><div><p><span>Chanel</span><i></i><span>Louis Vuitton</span><i></i><span>Dior</span><i></i><span>Goyard</span><i></i><span>Rolex</span><i></i><span>Cartier</span><i></i></p><p><span>Chanel</span><i></i><span>Louis Vuitton</span><i></i><span>Dior</span><i></i><span>Goyard</span><i></i><span>Rolex</span><i></i><span>Cartier</span><i></i></p></div></div>
-<section class="pad" aria-label="Brands">
- <div class="in"><div class="brands rv"><span>Chanel</span><i></i><span>Louis Vuitton</span><i></i><span>Dior</span><i></i><span>Goyard</span><i></i><span>Rolex</span><i></i><span>Cartier</span></div></div>
-</section>
 
 <style>
 .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:clamp(30px,4vw,52px)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px) clamp(14px,2vw,26px)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.4vw,32px) clamp(14px,2vw,26px)}
 .pc{display:flex;flex-direction:column;color:inherit}
 .pc .im{position:relative;overflow:hidden;background:var(--ivory);aspect-ratio:1}
 .pc img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .pc:hover img{transform:scale(1.04)}
 .pc .tag{position:absolute;left:12px;top:12px;background:var(--bg);font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:7px 10px}
 .pc .b{margin-top:16px;font:500 11.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
-.pc h3{font-size:clamp(21px,2vw,26px);margin:8px 0 6px}
+.pc h3{font-size:clamp(19px,1.6vw,22px);margin:6px 0 4px}
 .pc .p{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:500}
 .pc .p span{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--soft);transition:color .3s}
 .pc:hover .p span{color:var(--red)}
@@ -239,7 +217,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .all svg{width:60px;height:22px;color:#fff}
 .all b{font:500 clamp(26px,2.6vw,36px)/1.1 var(--serif)}
 .all span{font:500 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#d9d0c3}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pc h3{font-size:19px}.pc .p span{display:none}}
+@media(max-width:1000px) and (min-width:701px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.pc h3{font-size:19px}.pc .p span{display:none}}
 </style>
 <section class="band pad" id="arrivals">
  <div class="in">
@@ -252,28 +230,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
    <a class="pc rv" href="https://t.me/hinodeluxuryjb/1949" target="_blank" rel="noopener"><div class="im"><img src="../images/tg-4.jpg" alt="Dior 30 Montaigne Oblique" loading="lazy"></div><p class="b">Dior</p><h3>30 Montaigne Oblique</h3><p class="p">RM5,800<span>Enquire →</span></p></a>
    <a class="pc rv" href="https://t.me/hinodeluxuryjb/1946" target="_blank" rel="noopener"><div class="im"><img src="../images/tg-5.jpg" alt="Louis Vuitton Speedy Bandoulière 20" loading="lazy"></div><p class="b">Louis Vuitton</p><h3>Speedy Bandoulière 20</h3><p class="p">RM7,800<span>Enquire →</span></p></a>
 <!--STOCK-END-->
-   <a class="all rv" href="https://t.me/hinodeluxuryjb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#dome"/></svg><b>See all ready stock</b><span>On our Telegram →</span></a>
   </div>
  </div>
 </section>
 
 <style>
-.cats{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
-.cat{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,3vw,40px);color:#fff;min-height:300px}
-.cat:first-child{grid-row:span 2;min-height:640px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.cat{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2.4vw,30px);color:#fff;aspect-ratio:4/5}
 .cat img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
 .cat:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,12,10,.05) 40%,rgba(15,12,10,.7))}
 .cat:hover img{transform:scale(1.05)}
 .cat .k{font:500 14px/1 var(--cjk);letter-spacing:.2em;color:#f3d9dc}
-.cat h3{font-size:clamp(40px,5vw,72px);letter-spacing:.06em;text-transform:uppercase;margin:8px 0 6px}
-.cat:not(:first-child) h3{font-size:clamp(34px,3.6vw,52px)}
+.cat h3{font-size:clamp(30px,3vw,44px);letter-spacing:.06em;text-transform:uppercase;margin:8px 0 6px}
 .cat p{font-size:14px;opacity:.85;letter-spacing:.06em}
 .cat .more{margin-top:14px;align-self:flex-start;color:#fff}
-@media(max-width:800px){.cats{grid-template-columns:1fr;grid-template-rows:none}.cat,.cat:first-child{grid-row:auto;min-height:0;aspect-ratio:4/3}}
+@media(max-width:700px){.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cat{aspect-ratio:3/4;padding:12px}.cat h3{font-size:15px!important;letter-spacing:.02em}.cat p,.cat .more,.cat .k{display:none}}
 </style>
 <section class="band pad ivory" id="categories">
  <div class="in">
-  <div class="sh rv"><div><p class="kick"><b>严选</b>The collection</p><h2 class="ttl">Shop by category</h2></div></div>
+  <div class="sh rv"><div><p class="kick"><b>严选</b>The collection</p><h2 class="ttl">What we buy &amp; sell</h2></div></div>
   <div class="cats">
    <a class="cat rv" id="bags" href="https://wa.me/601128600830?text=Hi%20Hinode%2C%20I%27d%20like%20to%20ask%20about%20bags." target="_blank" rel="noopener"><img src="../images/bags.jpg" alt="Pre-loved Chanel handbags" loading="lazy"><span class="k">名牌包</span><h3>Bags</h3><p>Chanel · Louis Vuitton · Dior · Goyard</p><span class="more">Explore bags →</span></a>
    <a class="cat rv" id="watches" href="https://wa.me/601128600830?text=Hi%20Hinode%2C%20I%27d%20like%20to%20ask%20about%20watches." target="_blank" rel="noopener"><img src="../images/watches.jpg" alt="Rolex Submariner" loading="lazy"><span class="k">名表</span><h3>Watches</h3><p>Rolex · Chanel</p><span class="more">Explore watches →</span></a>
@@ -285,7 +260,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <style>
 #sell{position:relative;isolation:isolate;overflow:hidden}
 #sell:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23e3dbcf' stroke-width='1'%3E%3Ccircle r='28'/%3E%3Ccircle cx='56' r='28'/%3E%3Ccircle cy='56' r='28'/%3E%3Ccircle cx='56' cy='56' r='28'/%3E%3Ccircle cx='28' cy='28' r='28'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}
-.sl-head{text-align:center;display:grid;justify-items:center;margin-bottom:clamp(40px,6vw,72px)}
+.sl-head{text-align:center;display:grid;justify-items:center;margin-bottom:clamp(30px,4vw,48px)}
 .sl-head .kick:after{content:"";width:28px;height:1px;background:var(--red)}
 .sl-head p.l{color:var(--soft);margin-top:14px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:s;position:relative}
@@ -296,7 +271,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .steps small{font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-top:10px}
 .steps h3{font-size:clamp(26px,2.4vw,32px)}
 .steps p{color:var(--soft);max-width:20em}
-.sl-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:clamp(40px,5vw,60px)}
+.sl-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,3.5vw,44px)}
 @media(max-width:760px){.steps{grid-template-columns:1fr;gap:30px}.steps:before{left:44px;right:auto;top:44px;bottom:44px;width:1px;height:auto}.steps li{grid-template-columns:88px 1fr;text-align:left;justify-items:start;column-gap:18px;row-gap:2px}.steps .ic{grid-row:span 3}.steps small{margin-top:14px}.sl-cta .btn{flex:1 1 240px}}
 </style>
 <section class="band pad" id="sell">
@@ -312,27 +287,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </section>
 
 <style>
-.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.why{display:block}.why .ttl{margin-bottom:clamp(28px,3vw,40px)}
 .why .ph{position:relative}
 .why .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .why .ph svg{position:absolute;width:76px;right:-20px;top:-20px;transform:rotate(5deg)}
 .why .q{font:italic 500 clamp(22px,2.2vw,28px)/1.35 var(--serif);color:var(--soft);margin:18px 0 34px;max-width:26em}
-.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair)}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair)}
 .ft{padding:26px 22px 26px 0;border-bottom:1px solid var(--hair)}
-.ft:nth-child(even){padding-left:22px;border-left:1px solid var(--hair)}
+.ft+.ft{padding-left:22px;border-left:1px solid var(--hair)}.ft{border-bottom:0!important}
 .ft svg{width:30px;height:30px;color:var(--red);margin-bottom:14px}
 .ft h3{font-size:24px;margin-bottom:4px}
 .ft p{color:var(--soft);font-size:15px}
-@media(max-width:860px){.why{grid-template-columns:1fr}.why .ph{width:min(100%,420px);justify-self:center}.why .ph svg{right:-8px}}
-@media(max-width:480px){.feats{grid-template-columns:1fr}.ft:nth-child(even){padding-left:0;border-left:0}}
+@media(max-width:860px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.ft+.ft{border-left:0;padding-left:0}.ft:nth-child(even){padding-left:22px;border-left:1px solid var(--hair)}}
+
 </style>
 <section class="band pad ivory" id="why">
  <div class="in why">
-  <div class="ph rv"><img src="../images/visit.jpg" alt="Louis Vuitton Wallet on Chain Ivy" loading="lazy"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#seal"/></svg></div>
   <div class="rv">
    <p class="kick"><b>承诺</b>Why Hinode</p>
    <h2 class="ttl">Japanese care, in Johor Bahru</h2>
-   <p class="q">Every piece is inspected, every price explained, and every customer treated as a guest.</p>
    <div class="feats">
     <div class="ft"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 3l10 4v7c0 6.5-4.3 11-10 13-5.7-2-10-6.5-10-13V7z"/><path d="M10 15l3.5 3.5L20.5 11"/></svg><h3>For life</h3><p>Authenticity guarantee, or your money back.</p></div>
     <div class="ft"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 3L6 17h8l-2 10 12-15h-8z"/></svg><h3>Instant</h3><p>Paid on the spot. No consignment.</p></div>
@@ -343,34 +316,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  </div>
 </section>
 
-<style>
-.q-w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px)}
-#faq details{border-bottom:1px solid var(--line)}
-#faq details:first-of-type{border-top:1px solid var(--line)}
-#faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:74px;padding:12px 0;font:500 clamp(22px,2.2vw,27px)/1.2 var(--serif);transition:color .3s}
-#faq summary::-webkit-details-marker{display:none}
-#faq summary:hover{color:var(--red)}
-#faq summary:after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;transition:transform .4s var(--ease)}
-#faq details[open] summary:after{transform:rotate(45deg)}
-#faq .a{padding:0 0 22px;color:var(--soft)}
-@media(max-width:860px){.q-w{grid-template-columns:1fr}}
-</style>
-<section class="band pad" id="faq">
- <div class="in q-w">
-  <div class="rv"><p class="kick"><b>问答</b>Questions</p><h2 class="ttl">Before you visit</h2></div>
-  <div class="rv">
-   <details><summary>What's my item worth?</summary><p class="a">Send photos on WhatsApp for an estimate. The final offer is made after inspection.</p></details>
-   <details><summary>When do I get paid?</summary><p class="a">On the spot, right after inspection.</p></details>
-   <details><summary>Do I need an appointment to sell?</summary><p class="a">Yes. WhatsApp us to book a time.</p></details>
-   <details><summary>Can I pay in instalments?</summary><p class="a">Yes, through Atome or 0% plans from selected banks.</p></details>
-   <details><summary>Do you deliver?</summary><p class="a">Yes, anywhere in Malaysia.</p></details>
-  </div>
- </div>
-</section>
 
 <style>
 #visit{background:var(--ink);color:#efe8dc}
-.vw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.vw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:end}#visit dl{margin:0!important}
 #visit .kick{color:#bdb3a6}
 #visit dl{display:grid;grid-template-columns:auto 1fr;gap:14px 30px;margin:32px 0 36px}
 #visit dt{font:500 11px/1.8 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#a89e91}
@@ -380,7 +329,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 #visit .btn.ghost{color:#efe8dc;border-color:#efe8dc}
 #visit .btn.ghost:hover{background:#efe8dc;color:var(--ink)}
 .lantern{justify-self:center;width:min(100%,380px)}
-@media(max-width:860px){.vw{grid-template-columns:1fr}.lantern{width:min(70%,260px);order:-1}#visit .acts .btn{flex:1 1 220px}}
+@media(max-width:860px){.vw{grid-template-columns:1fr}#visit .acts .btn{flex:1 1 220px}}
 @media(max-width:420px){#visit dl{grid-template-columns:1fr;gap:2px}#visit dd{margin-bottom:12px}}
 </style>
 <section class="band pad" id="visit">
@@ -388,6 +337,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <div class="rv">
    <p class="kick"><b>到店</b>Visit</p>
    <h2 class="ttl">Eco Galleria, Johor Bahru</h2>
+  </div>
+  <div class="rv">
    <dl>
     <dt>Address</dt><dd>B0429, Level 3, Block 3F, Eco Galleria,<br>Jalan Eko Botani 3/2, Taman Eko Botani,<br>79100 Johor Bahru</dd>
     <dt>Phone</dt><dd><a class="tel" href="tel:+601128600830">011-2860 0830</a></dd>
@@ -400,15 +351,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Hinode%20Luxury%20Eco%20Galleria%20Johor%20Bahru" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
    </div>
   </div>
-  <svg class="lantern rv" viewBox="0 0 300 340" aria-hidden="true">
-   <circle cx="150" cy="170" r="128" fill="none" stroke="#3a332d"/>
-   <circle cx="150" cy="170" r="96" fill="none" stroke="#3a332d"/>
-   <path d="M30 230h240" stroke="#3a332d"/>
-   <path d="M64 230a86 86 0 0 1 172 0z" fill="var(--red)"/>
-   <g stroke="#efe8dc" stroke-opacity=".55"><path d="M40 250h220M64 268h172M92 286h116"/></g>
-   <g fill="none" stroke="#efe8dc" stroke-width="1.2"><path d="M150 40v24M150 40c-14 0-24 6-24 14h48c0-8-10-14-24-14z"/></g>
-   <text x="150" y="324" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" letter-spacing="5" fill="#a89e91">HINODE · 日出</text>
-  </svg>
  </div>
 </section>
 </main>
@@ -452,42 +394,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </nav>
 
 <style>/* Phone */
-.mq{display:none}
 @media(max-width:700px){
  .promo{font-size:10px;letter-spacing:.12em;padding:10px 12px}
  .band{padding-block:56px}
  .ttl{font-size:34px;margin-top:12px}
  .kick{font-size:11px;letter-spacing:.2em}
- .duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .tile{aspect-ratio:3/4;padding:16px}
- .tile h2{font-size:24px;margin:6px 0 0}
- .tile p,.tile .more{display:none}
- .tile .k{font-size:11px}
- .brands{display:none}
- .mq{display:block;overflow:hidden;border-bottom:1px solid var(--line);padding-block:26px}
- .mq div{display:flex;width:max-content;animation:mq 26s linear infinite}
- .mq p{display:flex;align-items:center;gap:26px;padding-right:26px;white-space:nowrap}
- .mq span{font:500 21px/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#3b352f}
- .mq i{width:4px;height:4px;border-radius:50%;background:var(--red)}
- @keyframes mq{to{transform:translateX(-50%)}}
  .sh{margin-bottom:22px}
  .grid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:64%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,18px));padding-inline:max(5vw,18px);scroll-padding-inline:max(5vw,18px)}
  .grid::-webkit-scrollbar{display:none}
  .grid>*{scroll-snap-align:start}
  .pc h3{font-size:20px}
  .all{aspect-ratio:auto;min-height:100%}
- .cats{gap:10px}
- .cat,.cat:first-child{aspect-ratio:16/10}
- .cat h3,.cat:not(:first-child) h3{font-size:34px}
- .cat .more{display:none}
  .steps{gap:24px}
- .why .ph img{aspect-ratio:4/3}
- .why .ph svg{width:58px}
  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ft{padding:18px 12px 18px 0!important}.ft:nth-child(even){padding-left:14px!important;border-left:1px solid var(--hair)!important}
+ .ft{padding:16px 12px 16px 0!important;border-left:0!important;border-bottom:1px solid var(--hair)!important}.ft:nth-child(even){padding-left:14px!important;border-left:1px solid var(--hair)!important}
+ .band{padding-block:44px}
+ .vw{grid-template-columns:1fr;gap:18px}
  .ft h3{font-size:20px}.ft p{font-size:13.5px}
- #faq summary{min-height:62px;font-size:20px}
- .lantern{width:min(56%,200px)}
  .ft-links{justify-content:center;gap:6px 20px}
 }
 </style>
@@ -498,6 +421,9 @@ const onS=()=>hd&&hd.classList.toggle('up',scrollY>20);addEventListener('scroll'
 const close=f=>{if(!menu||menu.hidden)return;menu.hidden=true;d.body.classList.remove('lock');mb&&mb.setAttribute('aria-expanded','false');if(f&&mb)mb.focus()};
 if(menu&&mb){mb.addEventListener('click',()=>{menu.hidden=false;d.body.classList.add('lock');mb.setAttribute('aria-expanded','true');mc&&setTimeout(()=>mc.focus(),30)});
  mc&&mc.addEventListener('click',()=>close(true));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>close(false)));addEventListener('keydown',e=>{if(e.key==='Escape')close(true)})}
+const sl=[...d.querySelectorAll('.cover .slides img')],dt=[...d.querySelectorAll('.cover .dots i')];let si=0;
+const show=n=>{sl[si].classList.remove('on');dt[si]&&dt[si].classList.remove('on');si=(n+sl.length)%sl.length;sl[si].classList.add('on');dt[si]&&dt[si].classList.add('on')};
+if(sl.length){dt[0]&&dt[0].classList.add('on');if(!rm)setInterval(()=>{if(!d.hidden)show(si+1)},6000)}
 const fq=[...d.querySelectorAll('#faq details')];fq.forEach(x=>x.addEventListener('toggle',()=>{if(x.open)fq.forEach(y=>{if(y!==x)y.open=false})}));
 if(!rm&&'IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
