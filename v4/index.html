@@ -50,6 +50,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .rv{transition:opacity .9s var(--ease),transform 1s var(--ease)}.rv.pre{opacity:0;transform:translateY(24px)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv.pre{opacity:1;transform:none}}
 </style>
+<style>/* opening curtain (from v2) */
+#intro{position:fixed;inset:0;z-index:100;pointer-events:none;animation:igone 0s 3s forwards}
+#intro .nl,#intro .nr{position:absolute;top:0;bottom:0;width:50%;background:var(--panel);overflow:hidden;animation:inl 1.4s 1.5s cubic-bezier(.76,0,.24,1) forwards}
+#intro .nl{left:0}#intro .nr{right:0;animation-name:inr}
+#intro .lg{position:absolute;top:50%;display:grid;justify-items:center;gap:12px;width:420px;transform:translate(-50%,-50%)}
+#intro .nl .lg{left:100%}#intro .nr .lg{left:0}
+#intro svg{width:96px;height:37px;color:var(--ink);animation:irise 1.1s .1s var(--ease) both}
+#intro b{font:500 48px/1 var(--serif);letter-spacing:.14em;margin-right:-.14em;animation:ifade 1s .4s var(--ease) both}
+#intro small{font:500 11.5px/1 var(--sans);letter-spacing:.26em;margin-right:-.26em;color:var(--soft);animation:ifade 1s .6s var(--ease) both}
+@keyframes inl{to{transform:translateX(-101%)}}@keyframes inr{to{transform:translateX(101%)}}@keyframes igone{to{visibility:hidden}}
+@keyframes irise{from{transform:translateY(40px);opacity:0}}@keyframes ifade{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:500px){#intro .lg{width:320px}#intro b{font-size:38px}#intro small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#intro{display:none!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -61,6 +75,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
  <symbol id="arr" viewBox="0 0 30 12"><path d="M0 6h28M23 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
 </svg>
+<div id="intro" aria-hidden="true"><span class="nl"><span class="lg"><svg viewBox="0 0 34 13"><use href="#dome"/></svg><b>HINODE</b><small>BUY &amp; SELL · PRE-LOVED LUXURY</small></span></span><span class="nr"><span class="lg"><svg viewBox="0 0 34 13"><use href="#dome"/></svg><b>HINODE</b><small>BUY &amp; SELL · PRE-LOVED LUXURY</small></span></span></div>
 
 <style>
 .hd{position:sticky;top:0;z-index:40;background:rgba(248,246,242,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
